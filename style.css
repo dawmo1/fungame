@@ -1,0 +1,91 @@
+:root {
+  --bg: #071f18;
+  --bg2: #0b3d2e;
+  --card: #10251f;
+  --line: #1f4a3c;
+  --text: #e6f2ec;
+  --muted: #9cb8ac;
+  --accent: #34d399;
+  --accent-ink: #052e1f;
+  --error: #fca5a5;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color: var(--text);
+  background: radial-gradient(ellipse at top, var(--bg2), var(--bg) 70%) fixed;
+  line-height: 1.5;
+}
+
+.top { text-align: center; padding: 2rem 1rem 1rem; }
+.top h1 { margin: 0; font-size: clamp(1.6rem, 4vw, 2.4rem); display: inline-flex; align-items: center; gap: .6rem; }
+.tag { color: var(--muted); margin: .4rem 0 0; }
+
+.gem {
+  width: 1.1em; height: 1.1em; display: inline-block;
+  background: linear-gradient(135deg, #6ee7b7, #059669 55%, #064e3b);
+  clip-path: polygon(50% 0, 100% 35%, 80% 100%, 20% 100%, 0 35%);
+}
+
+main { max-width: 960px; margin: 0 auto; padding: 1rem; display: grid; gap: 1.25rem; }
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 1.25rem 1.5rem;
+}
+.card h2 { margin-top: 0; font-size: 1.2rem; }
+
+code { background: #0006; padding: .1em .35em; border-radius: 4px; }
+
+.drop {
+  display: flex; flex-direction: column; align-items: center; gap: .25rem;
+  padding: 2rem 1rem; margin: 1rem 0;
+  border: 2px dashed var(--line); border-radius: 12px;
+  cursor: pointer; transition: border-color .15s, background .15s;
+  text-align: center;
+}
+.drop:hover, .drop.over { border-color: var(--accent); background: #34d39912; }
+.drop span { color: var(--muted); font-size: .9rem; }
+
+.saved { border-top: 1px solid var(--line); padding-top: 1rem; }
+.row { display: flex; gap: .75rem; flex-wrap: wrap; }
+
+.btn {
+  font: inherit; font-weight: 600; cursor: pointer;
+  border-radius: 10px; padding: .6rem 1.1rem; border: 1px solid var(--line);
+}
+.btn.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.btn.primary:hover { filter: brightness(1.08); }
+.btn.ghost { background: transparent; color: var(--text); }
+.btn.ghost:hover { border-color: var(--accent); }
+
+.error { color: var(--error); }
+
+#player { display: grid; gap: .75rem; justify-items: center; }
+#game {
+  width: 100%;
+  max-width: 960px;
+  aspect-ratio: 3 / 2;
+  background: #000;
+  border-radius: 12px;
+  overflow: hidden;
+}
+.hint, .small { color: var(--muted); font-size: .9rem; text-align: center; margin: 0; }
+
+.controls table { width: 100%; border-collapse: collapse; }
+.controls th, .controls td { text-align: left; padding: .4rem .5rem; border-bottom: 1px solid var(--line); }
+.controls th { color: var(--muted); font-weight: 600; }
+.controls .small { text-align: left; margin-top: .75rem; }
+
+footer { text-align: center; color: var(--muted); font-size: .8rem; padding: 2rem 1rem; max-width: 720px; margin: 0 auto; }
+footer a { color: var(--accent); }
+
+@media (max-width: 600px) {
+  #game { aspect-ratio: auto; height: 75vh; }
+}

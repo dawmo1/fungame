@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Emerald Web Player</title>
+  <meta name="description" content="Play your own Game Boy Advance cartridge backup (such as Pokémon Emerald) right in the browser.">
+  <meta name="theme-color" content="#0b3d2e">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <h1><span class="gem" aria-hidden="true"></span>Emerald Web Player</h1>
+    <p class="tag">A browser-based Game Boy Advance emulator. Bring your own ROM.</p>
+  </header>
+
+  <main>
+    <section id="picker" class="card">
+      <h2>Load your game</h2>
+      <p>Choose a <code>.gba</code> backup of a cartridge you own (for example, Pokémon Emerald).
+        The file stays on your device: nothing is uploaded.</p>
+
+      <label class="drop" id="drop">
+        <input type="file" id="file" accept=".gba,.zip,.7z" hidden>
+        <strong>Click to choose a file</strong>
+        <span>or drag and drop it here</span>
+      </label>
+
+      <div id="saved" class="saved" hidden>
+        <p>Last game on this device: <strong id="saved-name"></strong></p>
+        <div class="row">
+          <button id="resume" class="btn primary">Continue playing</button>
+          <button id="forget" class="btn ghost">Forget this game</button>
+        </div>
+      </div>
+
+      <p class="error" id="error" role="alert" hidden></p>
+    </section>
+
+    <section id="player" hidden>
+      <div id="game"></div>
+      <p class="hint">In-game saves are stored in this browser automatically. Use the emulator's menu bar for save states, fullscreen, and remapping controls.</p>
+      <button id="change" class="btn ghost">Load a different game</button>
+    </section>
+
+    <section class="card controls">
+      <h2>Default keyboard controls</h2>
+      <table>
+        <tr><th>Game Boy Advance</th><th>Keyboard</th></tr>
+        <tr><td>D-pad</td><td>Arrow keys</td></tr>
+        <tr><td>A</td><td>X</td></tr>
+        <tr><td>B</td><td>Z</td></tr>
+        <tr><td>L / R</td><td>Q / E</td></tr>
+        <tr><td>Start</td><td>Enter</td></tr>
+        <tr><td>Select</td><td>Shift (V on some layouts)</td></tr>
+        <tr><td>Fast forward</td><td>Space</td></tr>
+      </table>
+      <p class="small">Touch controls appear automatically on phones and tablets. Gamepads work too.</p>
+    </section>
+  </main>
+
+  <footer>
+    <p>Unofficial fan project, not affiliated with Nintendo, Game Freak, or The Pokémon Company.
+      No games are included or distributed here. Emulation by
+      <a href="https://emulatorjs.org" rel="noopener">EmulatorJS</a> with the mGBA core.</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
