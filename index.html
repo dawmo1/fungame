@@ -3,54 +3,32 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Emerald Web Player</title>
-  <meta name="description" content="Play your own Game Boy Advance cartridge backup (such as Pokémon Emerald) right in the browser.">
+  <title>Houser House</title>
+  <meta name="description" content="Play Houser House, a Game Boy Advance game, right in the browser.">
   <meta name="theme-color" content="#0b3d2e">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <header class="top">
-    <h1><span class="gem" aria-hidden="true"></span>Emerald Web Player</h1>
-    <p class="tag">A browser-based Game Boy Advance emulator. Bring your own ROM.</p>
+    <h1><span class="gem" aria-hidden="true"></span>Houser House</h1>
+    <p class="tag">A Game Boy Advance game you can play in your browser.</p>
   </header>
 
   <main>
-    <section id="hosted" class="card" hidden>
-      <h2>Houser House</h2>
-      <p>Play the game hosted on this site.</p>
-      <button id="play-hosted" class="btn primary">Play Houser House</button>
-    </section>
-
-    <section id="picker" class="card">
-      <h2>Load your game</h2>
-      <p>Choose a <code>.gba</code> backup of a cartridge you own (for example, Pokémon Emerald).
-        The file stays on your device: nothing is uploaded.</p>
-
-      <label class="drop" id="drop">
-        <input type="file" id="file" accept=".gba,.zip,.7z" hidden>
-        <strong>Click to choose a file</strong>
-        <span>or drag and drop it here</span>
-      </label>
-
-      <div id="saved" class="saved" hidden>
-        <p>Last game on this device: <strong id="saved-name"></strong></p>
-        <div class="row">
-          <button id="resume" class="btn primary">Continue playing</button>
-          <button id="forget" class="btn ghost">Forget this game</button>
-        </div>
-      </div>
-
+    <section id="intro" class="card">
+      <h2>Play</h2>
+      <p id="status">Checking for the game…</p>
+      <button id="play" class="btn primary" hidden>Play Houser House</button>
       <p class="error" id="error" role="alert" hidden></p>
     </section>
 
     <section id="player" hidden>
       <div id="game"></div>
-      <p class="hint">In-game saves are stored in this browser automatically. Use the emulator's menu bar for save states, fullscreen, and remapping controls.</p>
-      <button id="change" class="btn ghost">Load a different game</button>
+      <p class="hint">Your progress is saved in this browser automatically. Use the emulator's menu bar for save states and fullscreen.</p>
     </section>
 
     <section class="card controls">
-      <h2>Default keyboard controls</h2>
+      <h2>Controls</h2>
       <table>
         <tr><th>Game Boy Advance</th><th>Keyboard</th></tr>
         <tr><td>D-pad</td><td>Arrow keys</td></tr>
@@ -66,9 +44,7 @@
   </main>
 
   <footer>
-    <p>Unofficial fan project, not affiliated with Nintendo, Game Freak, or The Pokémon Company.
-      No games are included or distributed here. Emulation by
-      <a href="https://emulatorjs.org" rel="noopener">EmulatorJS</a> with the mGBA core.</p>
+    <p>Emulation by <a href="https://emulatorjs.org" rel="noopener">EmulatorJS</a> with the mGBA core.</p>
   </footer>
 
   <script src="app.js"></script>

@@ -43,18 +43,7 @@ main { max-width: 960px; margin: 0 auto; padding: 1rem; display: grid; gap: 1.25
 
 code { background: #0006; padding: .1em .35em; border-radius: 4px; }
 
-.drop {
-  display: flex; flex-direction: column; align-items: center; gap: .25rem;
-  padding: 2rem 1rem; margin: 1rem 0;
-  border: 2px dashed var(--line); border-radius: 12px;
-  cursor: pointer; transition: border-color .15s, background .15s;
-  text-align: center;
-}
-.drop:hover, .drop.over { border-color: var(--accent); background: #34d39912; }
-.drop span { color: var(--muted); font-size: .9rem; }
 
-.saved { border-top: 1px solid var(--line); padding-top: 1rem; }
-.row { display: flex; gap: .75rem; flex-wrap: wrap; }
 
 .btn {
   font: inherit; font-weight: 600; cursor: pointer;

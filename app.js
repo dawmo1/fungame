@@ -1,70 +1,8 @@
-// Emerald Web Player: loads a user-supplied GBA ROM into EmulatorJS (mGBA core).
-// The ROM is kept only in this browser's IndexedDB so the player can resume later.
+// Houser House: plays houserhouse.gba (hosted next to index.html) in EmulatorJS (mGBA core).
 (() => {
   const EJS_CDN = "https://cdn.emulatorjs.org/stable/data/";
-  const DB_NAME = "emerald-web-player";
-  const STORE = "rom";
-
-  const $ = (id) => document.getElementById(id);
-  const picker = $("picker");
-  const player = $("player");
-  const fileInput = $("file");
-  const drop = $("drop");
-  const errorBox = $("error");
-  let started = false;
-
-  // ---- tiny IndexedDB helpers -------------------------------------------
-  function openDb() {
-    return new Promise((resolve, reject) => {
-      const req = indexedDB.open(DB_NAME, 1);
-      req.onupgradeneeded = () => req.result.createObjectStore(STORE);
-      req.onsuccess = () => resolve(req.result);
-      req.onerror = () => reject(req.error);
-    });
-  }
-  async function dbCall(mode, fn) {
-    const db = await openDb();
-    return new Promise((resolve, reject) => {
-      const tx = db.transaction(STORE, mode);
-      const req = fn(tx.objectStore(STORE));
-      tx.oncomplete = () => resolve(req && req.result);
-      tx.onerror = () => reject(tx.error);
-    });
-  }
-  const saveRom = (name, blob) => dbCall("readwrite", (s) => s.put({ name, blob }, "last"));
-  const loadRom = () => dbCall("readonly", (s) => s.get("last"));
-  const forgetRom = () => dbCall("readwrite", (s) => s.delete("last"));
-
-  // ---- UI ---------------------------------------------------------------
-  function showError(msg) {
-    errorBox.textContent = msg;
-    errorBox.hidden = !msg;
-  }
-
-  async function refreshSaved() {
-    try {
-      const rec = await loadRom();
-      $("saved").hidden = !rec;
-      if (rec) $("saved-name").textContent = rec.name;
-    } catch {
-      $("saved").hidden = true;
-    }
-  }
-
-  async function handleFile(file) {
-    showError("");
-    if (!file) return;
-    if (!/\.(gba|zip|7z)$/i.test(file.name)) {
-      showError("That doesn't look like a GBA ROM. Please choose a .gba file (or a .zip/.7z containing one).");
-      return;
-    }
-    if (file.size > 64 * 1024 * 1024) {
-      showError("That file is too large to be a GBA ROM (max 64 MB).");
-      return;
-    }
-    try { await saveRom(file.name, file); } catch { /* storage may be unavailable; still play */ }
-    start(file.name, file);
-  }
+  const ROM_URL = "houserhouse.gba"; // relative URL → same folder as index.html
+  const GAME_NAME = "houserhouse";   // keys this game's saves in the browser
 
   // Keyboard layout. Indexes are EmulatorJS button slots (for GBA: 8 = A, 0 = B,
   // 2 = Select, 3 = Start, 4-7 = D-pad, 10/11 = L/R). Key names come from
@@ -88,29 +26,27 @@
     1: {}, 2: {}, 3: {},
   };
 
-  // Hosted game: a ROM committed next to index.html, served by GitHub Pages.
-  const HOSTED_ROM = "houserhouse.gba";
+  const $ = (id) => document.getElementById(id);
+  const intro = $("intro");
+  const player = $("player");
+  const status = $("status");
+  const playBtn = $("play");
+  const errorBox = $("error");
 
-  function start(name, blob) {
-    startFromUrl(URL.createObjectURL(blob), name);
+  function showError(msg) {
+    errorBox.textContent = msg;
+    errorBox.hidden = !msg;
   }
 
-  function startFromUrl(url, name) {
-    if (started) {
-      // EmulatorJS can only boot once per page; reload to switch games.
-      location.reload();
-      return;
-    }
-    started = true;
-    picker.hidden = true;
-    $("hosted").hidden = true;
+  function start() {
+    showError("");
+    intro.hidden = true;
     player.hidden = false;
 
-    const gameName = name.replace(/\.[^.]+$/, "");
     window.EJS_player = "#game";
     window.EJS_core = "gba";
-    window.EJS_gameName = gameName; // keys save data per game
-    window.EJS_gameUrl = url; // blob: URL for picked files, relative URL for hosted ones
+    window.EJS_gameName = GAME_NAME;
+    window.EJS_gameUrl = ROM_URL;
     window.EJS_pathtodata = EJS_CDN;
     window.EJS_startOnLoaded = true;
     window.EJS_color = "#34d399";
@@ -122,42 +58,25 @@
     s.src = EJS_CDN + "loader.js";
     s.onerror = () => {
       player.hidden = true;
-      picker.hidden = false;
-      started = false;
-      showError("Couldn't load the emulator. Check your internet connection and try again.");
+      intro.hidden = false;
+      showError("Couldn't load the emulator. Check your internet connection and refresh the page.");
     };
     document.body.appendChild(s);
   }
 
-  fileInput.addEventListener("change", () => handleFile(fileInput.files[0]));
-
-  ["dragenter", "dragover"].forEach((ev) =>
-    drop.addEventListener(ev, (e) => { e.preventDefault(); drop.classList.add("over"); }));
-  ["dragleave", "drop"].forEach((ev) =>
-    drop.addEventListener(ev, (e) => { e.preventDefault(); drop.classList.remove("over"); }));
-  drop.addEventListener("drop", (e) => handleFile(e.dataTransfer.files[0]));
-
-  $("resume").addEventListener("click", async () => {
-    const rec = await loadRom();
-    if (rec) start(rec.name, rec.blob);
-  });
-  $("forget").addEventListener("click", async () => {
-    await forgetRom();
-    refreshSaved();
-  });
-  $("change").addEventListener("click", () => location.reload());
-
-  // Show the "Play Houser House" button only if the ROM is actually in the repo.
-  async function checkHosted() {
+  // Only offer the Play button once we know the game file is actually on the site.
+  async function checkRom() {
     try {
-      const res = await fetch(HOSTED_ROM, { method: "HEAD", cache: "no-store" });
-      $("hosted").hidden = !res.ok;
-    } catch {
-      $("hosted").hidden = true;
-    }
+      const res = await fetch(ROM_URL, { method: "HEAD", cache: "no-store" });
+      if (res.ok) {
+        status.textContent = "Ready when you are.";
+        playBtn.hidden = false;
+        return;
+      }
+    } catch { /* fall through */ }
+    status.textContent = "Houser House isn't uploaded yet. Check back soon!";
   }
-  $("play-hosted").addEventListener("click", () => startFromUrl(HOSTED_ROM, "houserhouse"));
 
-  checkHosted();
-  refreshSaved();
+  playBtn.addEventListener("click", start);
+  checkRom();
 })();
