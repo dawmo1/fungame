@@ -20,9 +20,9 @@ If a file named `houserhouse.gba` is in the root of the repo, next to `index.htm
 | GBA | Keyboard |
 | --- | --- |
 | D-pad | Arrow keys |
-| A / B | X / Z |
+| A / B | Alt / Ctrl |
+| Start / Select | 1 / 6 |
 | L / R | Q / E |
-| Start / Select | Enter / Shift |
 
 ## Hosting on GitHub Pages
 
