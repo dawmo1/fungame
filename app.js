@@ -66,7 +66,14 @@
     start(file.name, file);
   }
 
+  // Hosted game: a ROM committed next to index.html, served by GitHub Pages.
+  const HOSTED_ROM = "houserhouse.gba";
+
   function start(name, blob) {
+    startFromUrl(URL.createObjectURL(blob), name);
+  }
+
+  function startFromUrl(url, name) {
     if (started) {
       // EmulatorJS can only boot once per page; reload to switch games.
       location.reload();
@@ -74,13 +81,14 @@
     }
     started = true;
     picker.hidden = true;
+    $("hosted").hidden = true;
     player.hidden = false;
 
     const gameName = name.replace(/\.[^.]+$/, "");
     window.EJS_player = "#game";
     window.EJS_core = "gba";
     window.EJS_gameName = gameName; // keys save data per game
-    window.EJS_gameUrl = URL.createObjectURL(blob);
+    window.EJS_gameUrl = url; // blob: URL for picked files, relative URL for hosted ones
     window.EJS_pathtodata = EJS_CDN;
     window.EJS_startOnLoaded = true;
     window.EJS_color = "#34d399";
@@ -116,5 +124,17 @@
   });
   $("change").addEventListener("click", () => location.reload());
 
+  // Show the "Play Houser House" button only if the ROM is actually in the repo.
+  async function checkHosted() {
+    try {
+      const res = await fetch(HOSTED_ROM, { method: "HEAD", cache: "no-store" });
+      $("hosted").hidden = !res.ok;
+    } catch {
+      $("hosted").hidden = true;
+    }
+  }
+  $("play-hosted").addEventListener("click", () => startFromUrl(HOSTED_ROM, "houserhouse"));
+
+  checkHosted();
   refreshSaved();
 })();

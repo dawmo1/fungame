@@ -11,6 +11,10 @@ A static website that plays Game Boy Advance games, such as **Pokémon Emerald**
 - In-game saves persist in the browser automatically; save states, fullscreen, and control remapping are in the emulator menu
 - Keyboard, gamepad, and on-screen touch controls
 
+## Hosted game (Houser House)
+
+If a file named `houserhouse.gba` is in the root of the repo, next to `index.html`, the site shows a **Play Houser House** button that loads it directly. If the file isn't there, the button stays hidden. Only commit ROMs you made yourself or have the rights to share: everything in the repo is public on the site.
+
 ## Default controls
 
 | GBA | Keyboard |
